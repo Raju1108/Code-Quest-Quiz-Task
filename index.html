@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <h1>Code-Quest</h1>
+            <div class="login-form">
+                <input type="text" id="usernameInput" placeholder="Enter your name" class="input-field">
+                <input type="password" id="passwordInput" placeholder="Enter password" class="input-field">
+                <button onclick="login()" class="btn">Login</button>
+                <p class="note">Demo: Username: user, Password: 1234</p>
+            </div>
+        </div>
+    </div>
+    <div id="welcomePage" class="page hidden">
+        <div class="welcome-container">
+            <h1>Welcome, <span id="userName"></span></h1>
+            <p class="welcome-text">Get ready to test your Web Development knowledge!</p>
+            <div class="quiz-info">
+                <p><strong>Quiz Details:</strong></p>
+                <p>Total Questions: 15</p>
+                <p>Time Limit: 4 minutes</p>
+                <p>Topics: HTML, CSS, JavaScript</p>
+            </div>
+            <button onclick="startQuiz()" class="btn btn-large">Start Now</button>
+        </div>
+    </div>
+    <div id="quizPage" class="page hidden">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="quiz-progress">
+                    <span id="currentQuestion">1</span> / <span id="totalQuestions">15</span>
+                </div>
+                <div class="timer" id="timer">4:00</div>
+            </div>
+            
+            <div class="question-container">
+                <h2 id="questionText"></h2>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+            <button onclick="nextQuestion()" class="btn btn-next" id="nextBtn" disabled>Next Question</button>
+        </div>
+    </div>
+    <div id="resultsPage" class="page hidden">
+        <div class="results-container">
+            <h1>Quiz Completed!</h1>
+            <div class="results-content">
+                <div class="result-item">
+                    <p class="result-label">Accuracy</p>
+                    <p class="result-value" id="accuracyScore">0%</p>
+                </div>
+                <div class="result-item">
+                    <p class="result-label">Score</p>
+                    <p class="result-value" id="scoreDisplay">0/15</p>
+                </div>
+                <div class="result-item">
+                    <p class="result-label">Time Taken</p>
+                    <p class="result-value" id="timeTaken">4:00</p>
+                </div>
+            </div>
+            <button onclick="restartQuiz()" class="btn btn-large">Take Quiz Again</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
